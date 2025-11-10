@@ -4,7 +4,7 @@ import { path } from "../constants/path";
 
 const Congrats = () => {
 
-    const { shopInfo } = useAuth();
+    const { user, shopInfo } = useAuth();
 
     return (
         <>
@@ -16,7 +16,7 @@ const Congrats = () => {
                 </header>
                 <hr className="mb-10" />
                 <main className="space-y-5 max-w-5xl m-auto">
-                    <h2 className="text-2xl">Hey {shopInfo?.username ?? "User"}, Congratulations</h2>
+                    <h2 className="text-2xl">Hey {user?.username ?? "User"}, Congratulations</h2>
                     <p>
                         Thank you for registering. Your account has been created successfully. A confirmation email has been sent to your registered email address. If you don't receive it, please check your Spam/Junk mail folder.
 
