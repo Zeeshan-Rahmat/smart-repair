@@ -7,34 +7,35 @@ import ProtectedRoute from "./ProtectedRoute";
 import Congrats from "../pages/Congrats";
 import SetPassword from "../pages/SetPassword";
 import NotFound from "../pages/NotFound";
-// import ProtectedRoute from "./ProtectedRoute";
+import { path } from "../constants/path";
+import Dashboard from "../pages/Dashboard";
 
 const AppRouter = () => {
     return (
         <Router>
             <Routes>
-                {/* <Route
-                    path="/"
+                <Route
+                    path={path.dashboard}
                     element={
                         <ProtectedRoute>
                             <Dashboard />
                         </ProtectedRoute>
                     }
-                /> */}
+                />
                 <Route element={<LogSignLayout />}>
                     <Route path="/" element={<Login />} />
-                    <Route path="/signup" element={<Signup />} />
-                    <Route path="/login" element={<Login />} />
-                    <Route path="/shop_details" element={<ShopDetails />} />
+                    <Route path={path.signup} element={<Signup />} />
+                    <Route path={path.login} element={<Login />} />
+                    <Route path={path.shopDetails} element={<ShopDetails />} />
                     <Route
-                        path="/set_password"
+                        path={path.setPassword}
                         element={<ProtectedRoute>
                             <SetPassword />
                         </ProtectedRoute>}
                     />
                 </Route>
                 <Route
-                    path="/congrats"
+                    path={path.congrats}
                     element={<ProtectedRoute>
                         <Congrats />
                     </ProtectedRoute>}

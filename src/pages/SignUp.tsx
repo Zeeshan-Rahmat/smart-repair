@@ -3,6 +3,36 @@ import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import InputBox from "../components/InputBox";
 import Button from "../components/Button";
+import { path } from "../constants/path";
+
+interface CheckEmail {
+    statusCode: number;
+    message: string;
+}
+
+async function checkEmail(email: string): Promise<CheckEmail | Error> {
+
+    const BASE_URL = import.meta.env.VITE_API_BASE_URL;
+
+    if (!BASE_URL) {
+        throw new Error("VITE_API_BASE_URL is not defined in environment variables.");
+    }
+
+    try {
+        const res = await fetch(`${BASE_URL}/auth/check-email`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email: email })
+        });
+
+        const statusCode = res.status;
+        const jsonData = await res.json();
+
+        return { statusCode, message: jsonData.message };
+    } catch (error) {
+        return error as Error;
+    }
+}
 
 const Signup = () => {
     document.title = 'Signup | Smart Repair';
@@ -15,8 +45,19 @@ const Signup = () => {
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
-        signup(username, email);
-        navigate("/shop_details");
+        checkEmail(email).then((result) => {
+            if (result instanceof Error) {
+                alert(`An error occurred:, ${result}`);
+            } else {
+                if (result.statusCode === 200 || result.statusCode === 201) {
+                    alert(result.message)
+                    signup(username, email)
+                    navigate(path.shopDetails)
+                } else {
+                    alert(result.message)
+                }
+            }
+        });
     };
 
 

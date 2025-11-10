@@ -3,6 +3,38 @@ import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import Button from "../components/Button";
 import InputBox from "../components/InputBox";
+import { path } from "../constants/path";
+
+interface FetchReturn {
+    statusCode: number;
+    message: string;
+    user: { email: string, username: string };
+    shopInfo: { email: string, shopName: string, shopAddress: string };
+    token: string;
+}
+
+async function logInUser(email: string, password: string): Promise<FetchReturn | Error> {
+    const BASE_URL = import.meta.env.VITE_API_BASE_URL;
+
+    if (!BASE_URL) {
+        throw new Error("VITE_API_BASE_URL is not defined in environment variables.");
+    }
+
+    try {
+        const res = await fetch(`${BASE_URL}/auth/login`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email, password })
+        });
+
+        const statusCode = res.status;
+        const jsonData = await res.json();
+
+        return { statusCode, message: jsonData.message, user: jsonData.user, shopInfo: jsonData.shopInfo, token: jsonData.token };
+    } catch (error) {
+        return error as Error;
+    }
+}
 
 const Login = () => {
     document.title = 'Login | Smart Repair';
@@ -10,15 +42,50 @@ const Login = () => {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [rememberMe, setRememberMe] = useState(false)
-    const [error, setError] = useState("");
     const { login } = useAuth();
     const navigate = useNavigate();
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        const success = login(email, password, rememberMe);
-        if (success) navigate("/");
-        else setError("Invalid email or password");
+        try {
+
+            console.log("Before Login");
+
+            const logInResult = await logInUser(email, password);
+
+
+            console.log("LogedIn Message", logInResult.message);
+
+            console.log("After Login");
+
+            if (logInResult instanceof Error) {
+                alert(`Log-in error: ${logInResult.message}`);
+                return;
+            }
+
+            console.log("statues code: ", logInResult.statusCode);
+            console.log("user: ", logInResult.user);
+            console.log("shop Info: ", logInResult.shopInfo);
+
+
+            console.log("After instanceof Error");
+
+            if (logInResult.statusCode === 200 || logInResult.statusCode === 201) {
+                alert(logInResult.message);
+
+                login(logInResult.user, logInResult.shopInfo, logInResult.token)
+                navigate(path.dashboard);
+
+            } else {
+                alert(`Shop addition failed: ${logInResult.message}`);
+            }
+
+
+            console.log("After statues code");
+
+        } catch (error) {
+            alert(`An unexpected error occurred: ${error}`);
+        }
     };
 
     return (
@@ -55,7 +122,6 @@ const Login = () => {
             <p className="text-center">
                 Don’t have an account?  <Link to="/signup" className="underline text-blue-800">Sign up</Link>
             </p>
-            {error && <p className="text-red-600 text-center">{error}</p>}
         </section>
     );
 };

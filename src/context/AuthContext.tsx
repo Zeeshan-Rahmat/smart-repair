@@ -7,26 +7,16 @@ interface User {
 }
 
 interface ShopInfo {
-    username: string;
     email: string;
     shopName: string;
     shopAddress: string;
 }
-interface RegisteredUser {
-    username: string;
-    email: string;
-    password: string;
-    shopName: string;
-    shopAddress: string;
-}
-
 interface AuthContextType {
     user: User | null;
     shopInfo: ShopInfo | null;
-    login: (email: string, password: string, rememberMe: boolean) => boolean;
+    login: (user: User, shopInfo: ShopInfo, token: string) => boolean;
     signup: (username: string, email: string) => boolean;
     shopInfoAdded: (shopName: string, shopAddress: string) => boolean;
-    registerUser: (password: string) => boolean;
     logout: () => void;
 }
 
@@ -68,26 +58,14 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     }, []);
 
     // Login function
-    const login = (email: string, password: string, rememberMe: boolean) => {
-        const storedUser = sessionStorage.getItem("registeredUser");
-        if (!storedUser) return false;
+    const login = (user: User, shopInfo: ShopInfo, token: string) => {
+        setUser(user);
+        setShopInfo(shopInfo)
+        sessionStorage.setItem("user", JSON.stringify(user));
+        sessionStorage.setItem("shopInfo", JSON.stringify(shopInfo));
+        setCookie("token", JSON.stringify(token), 1)
 
-        const parsed: RegisteredUser = JSON.parse(storedUser).filter((userInfo: RegisteredUser) => userInfo.email === email);
-        if (parsed.email === email && parsed.password === password) {
-            const userData = { username: parsed.username, email };
-            const shopData: ShopInfo = { username: parsed.username, email: email, shopName: parsed.shopName, shopAddress: parsed.shopAddress };
-
-            setUser(userData);
-            setShopInfo(shopData)
-            sessionStorage.setItem("user", JSON.stringify(userData));
-
-            // If "remember me" checked → store in cookie for 7 days
-            if (rememberMe) setCookie("user", JSON.stringify(userData), 7);
-
-            return true;
-        }
-
-        return false;
+        return true;
     };
 
     // Signup function
@@ -111,44 +89,16 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         return true;
     };
 
-    const registerUser = (password: string) => {
-        const getData = localStorage.getItem("shopInfo");
-
-        if (!getData) return false
-
-        const { username, email, shopName, shopAddress }: ShopInfo = JSON.parse(getData);
-        const newRegisterUser: RegisteredUser = { username, email, password, shopName, shopAddress }
-
-        const getRegisterData = sessionStorage.getItem("registeredUser");
-
-        if (getRegisterData) {
-            const allRegisterUser: RegisteredUser[] = JSON.parse(getRegisterData);
-
-            if (!allRegisterUser.some((register) => register.email === newRegisterUser.email)) {
-                allRegisterUser.push(newRegisterUser);
-                sessionStorage.setItem("registeredUser", JSON.stringify(allRegisterUser));
-            } else {
-                return false
-            }
-        } else {
-            sessionStorage.setItem("registeredUser", JSON.stringify([newRegisterUser]));
-        }
-
-
-        localStorage.clear();
-
-        return true;
-    };
-
-    // Logout function
     const logout = () => {
         setUser(null);
+        setShopInfo(null);
         sessionStorage.removeItem("user");
+        sessionStorage.removeItem("shopInfo");
         deleteCookie("user");
     };
 
     return (
-        <AuthContext.Provider value={{ user, shopInfo, login, signup, shopInfoAdded, registerUser, logout }}>
+        <AuthContext.Provider value={{ user, shopInfo, login, signup, shopInfoAdded, logout }}>
             {children}
         </AuthContext.Provider>
     );

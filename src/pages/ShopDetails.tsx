@@ -3,6 +3,7 @@ import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import InputBox from "../components/InputBox";
 import Button from "../components/Button";
+import { path } from "../constants/path";
 
 const ShopDetails = () => {
     document.title = 'Shop Details | Smart Repair';
@@ -16,7 +17,7 @@ const ShopDetails = () => {
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
         shopInfoAdded(shopName, shopAddress);
-        navigate('/congrats')
+        navigate(path.congrats)
     };
 
 

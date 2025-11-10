@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext"
+import { path } from "../constants/path";
 
 const Congrats = () => {
 
@@ -25,10 +26,10 @@ const Congrats = () => {
 
                     </p>
                     <p>
-                        <Link to="/login" className="underline text-blue-800">Click here to Login</Link>
+                        <Link to={path.login} className="underline text-blue-800">Click here to Login</Link>
                     </p>
                     <p>
-                        <Link to="/set_password" className="underline text-blue-800">Click here to Set Password</Link>
+                        <Link to={path.setPassword} className="underline text-blue-800">Click here to Set Password</Link>
                     </p>
                 </main>
             </div>
