@@ -4,6 +4,7 @@ import Button from "../components/Button";
 import InputBox from "../components/InputBox";
 import { useAuth } from "../context/AuthContext";
 import { path } from "../constants/path";
+import Loading from "../components/Loading";
 
 interface FetchReturn {
     statusCode: number;
@@ -53,6 +54,8 @@ async function shopAdded(email: string, shopName: string, shopAddress: string): 
 const SetPassword = () => {
     document.title = 'Set Password | Smart Repair';
 
+    const [isLoading, setIsLoading] = useState(false);
+
     const { shopInfo, user } = useAuth()
 
     const [password, setPassword] = useState("");
@@ -62,14 +65,17 @@ const SetPassword = () => {
 
 
     const handleSubmit = async (e: React.FormEvent) => {
+        setIsLoading(true);
         e.preventDefault();
 
         if (password !== confirmPassword) {
+            setIsLoading(false);
             setError('Password and Confirm Password Does Not Match');
             return;
         }
 
         if (!shopInfo?.email || !user?.username || !shopInfo.shopName || !shopInfo.shopAddress) {
+            setIsLoading(false);
             alert("Please Add Your Email, Username, Shop Name and Address Before Registring. You Will be Redirected to SignUp Page");
             navigate(path.signup);
             return;
@@ -83,11 +89,13 @@ const SetPassword = () => {
             const signUpResult = await signUp(username, email, password);
 
             if (signUpResult instanceof Error) {
+                setIsLoading(false);
                 alert(`Sign-up error: ${signUpResult.message}`);
                 return;
             }
 
             if (signUpResult.statusCode !== 200 && signUpResult.statusCode !== 201) {
+                setIsLoading(false);
                 alert(`Sign-up failed: ${signUpResult.message}`);
                 return;
             }
@@ -97,11 +105,13 @@ const SetPassword = () => {
             const shopAddedResult = await shopAdded(email, shopName, shopAddress);
 
             if (shopAddedResult instanceof Error) {
+                setIsLoading(false);
                 alert(`Shop added error: ${shopAddedResult.message}`);
                 return;
             }
 
             if (shopAddedResult.statusCode === 200 || shopAddedResult.statusCode === 201) {
+                setIsLoading(false);
                 alert(shopAddedResult.message);
 
                 localStorage.clear();
@@ -109,23 +119,26 @@ const SetPassword = () => {
                 navigate(path.dashboard);
 
             } else {
+                setIsLoading(false);
                 alert(`Shop addition failed: ${shopAddedResult.message}`);
             }
 
         } catch (error) {
+            setIsLoading(false);
             alert(`An unexpected error occurred: ${error}`);
         }
     };
 
     return (
-        <>
-            <section className="bg-white rounded-sm w-full max-w-md p-5 space-y-5">
+        <Loading isLoading={isLoading}>
+            <section className="p-5 space-y-5">
                 <h1 className="text-center text-3xl font-semibold mb-10">Set Your New Password</h1>
                 <form onSubmit={handleSubmit} className="space-y-5">
 
                     <div className="space-y-1">
                         <label htmlFor="password">Password:</label>
                         <InputBox
+                            icon="password"
                             id='password'
                             placeholder=""
                             type='password'
@@ -137,6 +150,7 @@ const SetPassword = () => {
                     <div className="space-y-1">
                         <label htmlFor="confirmPassword">Confirm Password:</label>
                         <InputBox
+                            icon="password"
                             id='confirmPassword'
                             placeholder=""
                             type='password'
@@ -149,7 +163,7 @@ const SetPassword = () => {
                 </form>
                 {error && <p className="text-red-600 text-center">{error}</p>}
             </section>
-        </>
+        </Loading>
     );
 };
 

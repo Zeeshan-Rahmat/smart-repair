@@ -4,6 +4,7 @@ import { useAuth } from "../context/AuthContext";
 import Button from "../components/Button";
 import InputBox from "../components/InputBox";
 import { path } from "../constants/path";
+import Loading from "../components/Loading";
 
 interface FetchReturn {
     statusCode: number;
@@ -39,6 +40,8 @@ async function logInUser(email: string, password: string): Promise<FetchReturn |
 const Login = () => {
     document.title = 'Login | Smart Repair';
 
+    const [isLoading, setIsLoading] = useState(false);
+
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [rememberMe, setRememberMe] = useState(false)
@@ -48,81 +51,72 @@ const Login = () => {
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         try {
-
-            console.log("Before Login");
-
+            setIsLoading(true);
             const logInResult = await logInUser(email, password);
 
-
-            console.log("LogedIn Message", logInResult.message);
-
-            console.log("After Login");
-
             if (logInResult instanceof Error) {
+                setIsLoading(false);
                 alert(`Log-in error: ${logInResult.message}`);
                 return;
             }
 
-            console.log("statues code: ", logInResult.statusCode);
-            console.log("user: ", logInResult.user);
-            console.log("shop Info: ", logInResult.shopInfo);
-
-
-            console.log("After instanceof Error");
-
             if (logInResult.statusCode === 200 || logInResult.statusCode === 201) {
+                setIsLoading(false);
                 alert(logInResult.message);
 
                 login(logInResult.user, logInResult.shopInfo, logInResult.token)
                 navigate(path.dashboard);
 
             } else {
-                alert(`Shop addition failed: ${logInResult.message}`);
+                setIsLoading(false);
+                alert(`Login failed: ${logInResult.message}`);
             }
 
-
-            console.log("After statues code");
-
         } catch (error) {
+            setIsLoading(false);
             alert(`An unexpected error occurred: ${error}`);
         }
     };
 
     return (
-        <section className="bg-white rounded-sm w-full max-w-md p-5 space-y-5">
-            <h1 className="text-center text-3xl font-semibold mb-10">Login</h1>
-            <form onSubmit={handleSubmit} className="space-y-5">
-                <div className="space-y-1">
-                    <label htmlFor="email">Email:</label>
-                    <InputBox
-                        id='email'
-                        placeholder="example@email.com"
-                        type='email'
-                        value={email} onChange={(e) => setEmail(e.target.value)}
-                    />
-                </div>
+        <Loading isLoading={isLoading}>
+            <section className="p-5 space-y-5">
+                <h1 className="text-center text-3xl font-semibold mb-10">Login</h1>
+                <form onSubmit={handleSubmit} className="space-y-5">
+                    <div className="space-y-1">
+                        <label htmlFor="email">Email:</label>
+                        <InputBox
+                            icon="email"
+                            id='email'
+                            placeholder="example@email.com"
+                            type='email'
+                            value={email} onChange={(e) => setEmail(e.target.value)}
+                        />
+                    </div>
 
-                <div className="space-y-1">
-                    <label htmlFor="password">Password:</label>
-                    <InputBox
-                        id='password'
-                        placeholder=""
-                        type='password'
-                        value={password} onChange={(e) => setPassword(e.target.value)}
-                    />
-                </div>
+                    <div className="space-y-1">
+                        <label htmlFor="password">Password:</label>
+                        <InputBox
+                            icon="password"
+                            id='password'
+                            placeholder=""
+                            type='password'
+                            value={password} onChange={(e) => setPassword(e.target.value)}
+                        />
+                    </div>
 
-                <div className="flex items-center gap-2">
-                    <input type="checkbox" id="keepLogedIn" className="size-4" checked={rememberMe} onChange={(e) => setRememberMe(e.target.checked)} /> <label htmlFor="keepLogedIn">Keep me signed in</label>
-                </div>
+                    <div className="flex items-center gap-2">
+                        <input type="checkbox" id="keepLogedIn" className="size-4" checked={rememberMe} onChange={(e) => setRememberMe(e.target.checked)} /> <label htmlFor="keepLogedIn">Keep me signed in</label>
+                    </div>
 
-                <Button type="submit" text="Login" />
-            </form>
-            <p className="text-center"><Link to="/signup" className="underline">Forgot password?</Link></p>
-            <p className="text-center">
-                Don’t have an account?  <Link to="/signup" className="underline text-blue-800">Sign up</Link>
-            </p>
-        </section>
+                    <Button type="submit" text="Login" />
+                </form>
+                <p className="text-center"><Link to="/signup" className="underline">Forgot password?</Link></p>
+                <p className="text-center">
+                    Don’t have an account?  <Link to="/signup" className="underline text-blue-800">Sign up</Link>
+                </p>
+            </section>
+        </Loading>
     );
 };
 

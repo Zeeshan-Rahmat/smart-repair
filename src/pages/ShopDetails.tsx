@@ -4,6 +4,7 @@ import { useAuth } from "../context/AuthContext";
 import InputBox from "../components/InputBox";
 import Button from "../components/Button";
 import { path } from "../constants/path";
+import Loading from "../components/Loading";
 
 const ShopDetails = () => {
     document.title = 'Shop Details | Smart Repair';
@@ -23,35 +24,39 @@ const ShopDetails = () => {
 
 
     return (
-        <section className="bg-white rounded-sm w-full max-w-md p-5 space-y-5">
-            <h1 className="text-center text-3xl font-semibold mb-10">Shop Details</h1>
-            <form onSubmit={handleSubmit} className="space-y-5">
-                <div className="space-y-1">
-                    <label htmlFor="shopName">Shop Name:</label>
-                    <InputBox
-                        id='shopName'
-                        placeholder="eg. Smart Repair"
-                        type='text'
-                        value={shopName} onChange={(e) => setShopName(e.target.value)}
-                    />
-                </div>
+        <Loading>
+            <section className="p-5 space-y-5">
+                <h1 className="text-center text-3xl font-semibold mb-10">Shop Details</h1>
+                <form onSubmit={handleSubmit} className="space-y-5">
+                    <div className="space-y-1">
+                        <label htmlFor="shopName">Shop Name:</label>
+                        <InputBox
+                            icon="shop"
+                            id='shopName'
+                            placeholder="eg. Smart Repair"
+                            type='text'
+                            value={shopName} onChange={(e) => setShopName(e.target.value)}
+                        />
+                    </div>
 
-                <div className="space-y-1">
-                    <label htmlFor="shopAddress">Shop Address:</label>
-                    <InputBox
-                        id='shopAddress'
-                        placeholder="eg. Malir, Karachi"
-                        type='text'
-                        value={shopAddress} onChange={(e) => setShopAddress(e.target.value)}
-                    />
-                </div>
+                    <div className="space-y-1">
+                        <label htmlFor="shopAddress">Shop Address:</label>
+                        <InputBox
+                            icon="address"
+                            id='shopAddress'
+                            placeholder="eg. Malir, Karachi"
+                            type='text'
+                            value={shopAddress} onChange={(e) => setShopAddress(e.target.value)}
+                        />
+                    </div>
 
-                <Button type="submit" text="Create Account" />
-            </form>
-            <p className="text-center">
-                Already have an account? <Link to="/login" className="underline text-blue-800">Login</Link>
-            </p>
-        </section>
+                    <Button type="submit" text="Create Account" />
+                </form>
+                <p className="text-center">
+                    Already have an account? <Link to="/login" className="underline text-blue-800">Login</Link>
+                </p>
+            </section>
+        </Loading>
     );
 };
 
