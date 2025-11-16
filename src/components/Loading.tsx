@@ -7,10 +7,10 @@ interface LoadingProps {
 
 const Loading = ({ children, isLoading = false }: LoadingProps) => {
     return (
-        <div className="bg-white w-full max-w-md overflow-hidden rounded-sm">
-            <div className="relative h-1 bg-blue-400 overflow-hidden">
+        <div className="bg-card w-full max-w-md overflow-hidden rounded-sm">
+            <div className="relative h-1 bg-primary overflow-hidden">
                 {isLoading && (
-                    <span className="absolute inset-y-0 left-0 w-1/2 bg-blue-600 animate-slideIn"></span>
+                    <span className="absolute inset-y-0 left-0 w-1/2 bg-primary-light animate-slideIn"></span>
                 )}
             </div>
 

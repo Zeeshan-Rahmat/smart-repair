@@ -6,6 +6,14 @@ export default {
   ],
   theme: {
     extend: {
+      colors: {
+        primary: "rgba(var(--primary))",
+        "primary-light": "rgba(var(--primary-light))",
+        background: "rgba(var(--background))",
+        border: "rgba(var(--border))",
+        card: "rgba(var(--card))",
+        input: "rgba(var(--input))",
+      },
       keyframes: {
         slideIn: {
           '0%': { transform: 'translateX(-100%)' },

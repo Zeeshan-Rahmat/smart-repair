@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import InputBox from "../components/InputBox";
 import Button from "../components/Button";
 import { path } from "../constants/path";
 import Loading from "../components/Loading";
+import LinkText from "../components/LinkText";
 
 interface CheckEmail {
     statusCode: number;
@@ -99,7 +100,7 @@ const Signup = () => {
                     <Button type="submit" text="NEXT" />
                 </form>
                 <p className="text-center">
-                    Already have an account? <Link to="/login" className="underline text-blue-800">Login</Link>
+                    Already have an account? <LinkText to={path.login} text="Login" />
                 </p>
             </section>
         </Loading>

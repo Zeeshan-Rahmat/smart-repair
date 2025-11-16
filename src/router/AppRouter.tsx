@@ -9,19 +9,22 @@ import SetPassword from "../pages/SetPassword";
 import NotFound from "../pages/NotFound";
 import { path } from "../constants/path";
 import Dashboard from "../pages/Dashboard";
+import MainOutlet from "../layouts/MainOutlet";
 
 const AppRouter = () => {
     return (
         <Router>
             <Routes>
-                <Route
-                    path={path.dashboard}
-                    element={
-                        <ProtectedRoute>
-                            <Dashboard />
-                        </ProtectedRoute>
-                    }
-                />
+                <Route element={<MainOutlet />}>
+                    <Route
+                        path={path.dashboard}
+                        element={
+                            <ProtectedRoute>
+                                <Dashboard />
+                            </ProtectedRoute>
+                        }
+                    />
+                </Route>
                 <Route element={<LogSignLayout />}>
                     <Route path="/" element={<Login />} />
                     <Route path={path.signup} element={<Signup />} />
@@ -29,16 +32,20 @@ const AppRouter = () => {
                     <Route path={path.shopDetails} element={<ShopDetails />} />
                     <Route
                         path={path.setPassword}
-                        element={<ProtectedRoute>
-                            <SetPassword />
-                        </ProtectedRoute>}
+                        element={
+                            <ProtectedRoute>
+                                <SetPassword />
+                            </ProtectedRoute>
+                        }
                     />
                 </Route>
                 <Route
                     path={path.congrats}
-                    element={<ProtectedRoute>
-                        <Congrats />
-                    </ProtectedRoute>}
+                    element={
+                        <ProtectedRoute>
+                            <Congrats />
+                        </ProtectedRoute>
+                    }
                 />
 
                 <Route path="*" element={<NotFound />} />

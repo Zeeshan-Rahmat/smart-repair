@@ -1,8 +1,7 @@
-import { useAuth } from "../context/AuthContext";
+import CustomerContainer from "../components/CustomerContainer"
+import DetailsCard from "../components/DetailsCard"
 
 const Dashboard = () => {
-
-    const { logout } = useAuth()
 
     const userData = sessionStorage.getItem("user")
     const shopData = sessionStorage.getItem("shopInfo")
@@ -17,11 +16,17 @@ const Dashboard = () => {
     }
 
     return (
-        <div className="bg-slate-200 w-full h-[100vh] p-5 space-y-3">
-            <h1 className="text-xl">Welcome {user.username}</h1>
-            <p>Shop Name: {shopInfo.shopName}, Address: {shopInfo.shopAddress}</p>
-            <button onClick={logout} className="underline">Log Out</button>
-        </div>
+        <main className="bg-background w-full min-h-[100vh] p-5 space-y-3">
+            <section className="grid grid-cols-2 lg:grid-cols-4 gap-5 border-b-2 border-border pb-5 mb-5">
+                <DetailsCard text="Invoice" numbers={0} />
+                <DetailsCard text="Customers" numbers={0} />
+                <DetailsCard text="Workers" numbers={1} />
+                <DetailsCard text="Messages" numbers={100} />
+            </section>
+            <section>
+                <CustomerContainer />
+            </section>
+        </main>
     )
 }
 

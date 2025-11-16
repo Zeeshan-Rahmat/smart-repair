@@ -4,5 +4,15 @@ export const path = {
     shopDetails: "/shop-details",
     congrats: "/congrats",
     setPassword: "/set-password",
-    dashboard: "/dashboard"
+    dashboard: "/dashboard",
+    invoices: "/invoice",
+    customers: "/customers",
+    stock: "/stock",
+    expense: "/expense",
+    setting: "/setting",
+    activity: "/activity",
+    imeiCheck: "/imei-check",
+    gsmSearch: "/gsm-search",
+    downloadArea: "/download-area",
+    hardwareArea: "/hardware-area",
 }

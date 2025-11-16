@@ -2,68 +2,67 @@
 @tailwind components;
 @tailwind utilities;
 
-
-/* 
-*,
-*::before,
-*::after {
-    box-sizing: border-box;
+.active {
+    @apply bg-primary text-white;
 }
 
+:root {
+    /** Theme primary colors */
+    --primary: 185, 28, 28;
+    --primary-light: 244, 63, 94;
 
-* {
-    margin: 0;
-    padding: 0;
-    font: inherit;
+    /** Theme background colors */
+    --background: 245, 245, 245;
+    --input: 255, 255, 255;
+    --card: 255, 255, 255;
+
+    /** Theme border colors */
+    --border: 212, 212, 212;
+
 }
 
+/* .dark { */
+/** Theme primary colors */
+/* --clr-primary-a0: #d10013;
+    --clr-primary-a10: #db3b2b;
+    --clr-primary-a20: #e45943;
+    --clr-primary-a30: #ec735c;
+    --clr-primary-a40: #f38b75;
+    --clr-primary-a50: #f8a390; */
 
-ul[role='list'],
-ol[role='list'] {
-    list-style: none;
-}
+/** Theme surface colors */
+/* --clr-surface-a0: #0f1722;
+    --clr-surface-a10: #252c37;
+    --clr-surface-a20: #3d434d;
+    --clr-surface-a30: #555b64;
+    --clr-surface-a40: #6f747c;
+    --clr-surface-a50: #8a8e94; */
 
+/** Theme tonal surface colors */
+/* --clr-surface-tonal-a0: #251b21;
+    --clr-surface-tonal-a10: #3a3036;
+    --clr-surface-tonal-a20: #4f464c;
+    --clr-surface-tonal-a30: #665e63;
+    --clr-surface-tonal-a40: #7e777b;
+    --clr-surface-tonal-a50: #969094; */
 
-html:focus-within {
-    scroll-behavior: smooth;
-}
+/** Success colors */
+/* --clr-success-a0: #22946e;
+    --clr-success-a10: #47d5a6;
+    --clr-success-a20: #9ae8ce; */
 
-html,
-body {
-    height: 100%;
-}
+/** Warning colors */
+/* --clr-warning-a0: #a87a2a;
+    --clr-warning-a10: #d7ac61;
+    --clr-warning-a20: #ecd7b2; */
 
+/** Danger colors */
+/* --clr-danger-a0: #9c2121;
+    --clr-danger-a10: #d94a4a;
+    --clr-danger-a20: #eb9e9e; */
 
-body {
-    text-rendering: optimizeSpeed;
-    line-height: 1.5;
-}
-
-
-a:not([class]) {
-    text-decoration-skip-ink: auto;
-}
-
-
-img,
-picture,
-svg {
-    max-width: 100%;
-    display: block;
-}
-
-
-@media (prefers-reduced-motion: reduce) {
-    html:focus-within {
-        scroll-behavior: auto;
-    }
-
-    *,
-    *::before,
-    *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-    }
-} */
+/** Info colors */
+/* --clr-info-a0: #21498a;
+    --clr-info-a10: #4077d1;
+    --clr-info-a20: #92b2e5; */
+/* } */

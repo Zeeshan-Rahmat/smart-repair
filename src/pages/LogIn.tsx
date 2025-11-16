@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import Button from "../components/Button";
 import InputBox from "../components/InputBox";
 import { path } from "../constants/path";
 import Loading from "../components/Loading";
+import LinkText from "../components/LinkText";
 
 interface FetchReturn {
     statusCode: number;
@@ -106,14 +107,20 @@ const Login = () => {
                     </div>
 
                     <div className="flex items-center gap-2">
-                        <input type="checkbox" id="keepLogedIn" className="size-4" checked={rememberMe} onChange={(e) => setRememberMe(e.target.checked)} /> <label htmlFor="keepLogedIn">Keep me signed in</label>
+                        <input
+                            type="checkbox"
+                            id="keepLogedIn"
+                            className="size-4"
+                            checked={rememberMe}
+                            onChange={(e) => setRememberMe(e.target.checked)}
+                        /> <label htmlFor="keepLogedIn">Keep me signed in</label>
                     </div>
 
                     <Button type="submit" text="Login" />
                 </form>
-                <p className="text-center"><Link to="/signup" className="underline">Forgot password?</Link></p>
+                <p className="text-center"><LinkText to={path.signup} text="Forget password" /></p>
                 <p className="text-center">
-                    Don’t have an account?  <Link to="/signup" className="underline text-blue-800">Sign up</Link>
+                    Don’t have an account?  <LinkText to={path.signup} text="Sign up" />
                 </p>
             </section>
         </Loading>
