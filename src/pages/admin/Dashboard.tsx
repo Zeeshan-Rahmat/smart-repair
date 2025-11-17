@@ -1,5 +1,5 @@
-import CustomerContainer from "../components/CustomerContainer"
-import DetailsCard from "../components/DetailsCard"
+import CustomerContainer from "../../components/CustomerContainer"
+import DetailsCard from "../../components/DetailsCard"
 
 const Dashboard = () => {
 

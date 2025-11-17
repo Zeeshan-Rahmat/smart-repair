@@ -1,3 +1,4 @@
+import type { JSX } from "react";
 import { FaFileInvoice, FaMoneyCheckAlt, FaSearch } from "react-icons/fa";
 import { FaBarcode, FaBoxesStacked, FaDownload } from "react-icons/fa6";
 import { IoMdSettings } from "react-icons/io";
@@ -11,7 +12,7 @@ interface ListItemProps {
     text: string;
 }
 
-function iconRenderer(iconName: string) {
+function iconRenderer(iconName: string): JSX.Element {
     switch (iconName) {
         case 'dashboard':
             return <MdSpaceDashboard />
@@ -45,7 +46,10 @@ const ListItem = ({ to, icon, text }: ListItemProps) => {
 
     return (
         <li>
-            <NavLink to={to} className="flex items-center gap-3 p-1.5 hover:bg-primary-light hover:text-white rounded-sm">
+            <NavLink
+                to={to}
+                className="flex items-center gap-3 text-sm p-1 hover:bg-primary-light hover:text-white rounded-sm"
+            >
                 {iconRenderer(icon)}
                 <span>{text}</span>
             </NavLink>

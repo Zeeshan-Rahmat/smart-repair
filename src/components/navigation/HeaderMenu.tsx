@@ -1,6 +1,6 @@
 import { FaBars } from "react-icons/fa6"
 import { useLocation } from "react-router";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../../context/AuthContext";
 import { IoNotifications, IoPerson } from "react-icons/io5";
 import { RiMessage2Fill } from "react-icons/ri";
 

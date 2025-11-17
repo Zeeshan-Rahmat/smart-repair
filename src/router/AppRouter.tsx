@@ -1,14 +1,14 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import Login from "../pages/LogIn";
-import Signup from "../pages/SignUp";
-import ShopDetails from "../pages/ShopDetails";
+import Login from "../pages/auth/LogIn";
+import Signup from "../pages/auth/SignUp";
+import ShopDetails from "../pages/auth/ShopDetails";
 import LogSignLayout from "../layouts/LogSignLayout";
 import ProtectedRoute from "./ProtectedRoute";
-import Congrats from "../pages/Congrats";
-import SetPassword from "../pages/SetPassword";
+import Congrats from "../pages/auth/Congrats";
+import SetPassword from "../pages/auth/SetPassword";
 import NotFound from "../pages/NotFound";
 import { path } from "../constants/path";
-import Dashboard from "../pages/Dashboard";
+import Dashboard from "../pages/admin/Dashboard";
 import MainOutlet from "../layouts/MainOutlet";
 
 const AppRouter = () => {

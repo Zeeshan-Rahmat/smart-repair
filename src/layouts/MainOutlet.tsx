@@ -1,7 +1,7 @@
 import { Outlet } from "react-router"
-import SideBar from "../components/SideBar"
+import SideBar from "../components/navigation/SideBar"
 import { useEffect, useState } from "react";
-import HeaderMenu from "../components/HeaderMenu";
+import HeaderMenu from "../components/navigation/HeaderMenu";
 
 const MainOutlet = () => {
     const [isSideBarOpen, setIsSideBarOpen] = useState(false);

@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import Button from "../components/Button";
-import InputBox from "../components/InputBox";
-import { useAuth } from "../context/AuthContext";
-import { path } from "../constants/path";
-import Loading from "../components/Loading";
+import Button from "../../components/common/Button";
+import InputBox from "../../components/common/InputBox";
+import { useAuth } from "../../context/AuthContext";
+import { path } from "../../constants/path";
+import Loading from "../../components/common/Loading";
 
 interface FetchReturn {
     statusCode: number;

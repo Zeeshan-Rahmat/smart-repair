@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useAuth } from "../context/AuthContext";
-import InputBox from "../components/InputBox";
-import Button from "../components/Button";
-import { path } from "../constants/path";
-import Loading from "../components/Loading";
-import LinkText from "../components/LinkText";
+import { useAuth } from "../../context/AuthContext";
+import InputBox from "../../components/common/InputBox";
+import Button from "../../components/common/Button";
+import { path } from "../../constants/path";
+import Loading from "../../components/common/Loading";
+import LinkText from "../../components/common/LinkText";
 
 const ShopDetails = () => {
     document.title = 'Shop Details | Smart Repair';

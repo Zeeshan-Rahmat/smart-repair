@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
-import { useAuth } from "../context/AuthContext"
-import { path } from "../constants/path";
+import { useAuth } from "../../context/AuthContext"
+import { path } from "../../constants/path";
 
 const Congrats = () => {
 
