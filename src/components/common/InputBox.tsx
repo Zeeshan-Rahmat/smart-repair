@@ -2,7 +2,7 @@ import { MdEmail } from "react-icons/md";
 import { useState, type JSX } from "react"
 import { RiInputMethodFill, RiLockPasswordFill } from "react-icons/ri";
 import { IoLocation, IoPerson } from "react-icons/io5";
-import { FaShop } from "react-icons/fa6";
+import { FaEye, FaEyeSlash, FaShop } from "react-icons/fa6";
 
 interface InputBoxType {
     icon: string,
@@ -10,6 +10,9 @@ interface InputBoxType {
     value: string,
     type: string,
     id: string,
+    isPasswordVisible?: boolean,
+    setIsPasswordVisible?: () => void,
+    hideEyeIcon?: boolean,
     onChange: (e: React.ChangeEvent<HTMLInputElement>) => void
 }
 
@@ -38,7 +41,7 @@ function iconReturner(icon: string, isFocused: boolean): JSX.Element {
     }
 }
 
-const InputBox = ({ icon, placeholder, value, type, id, onChange }: InputBoxType) => {
+const InputBox = ({ icon, placeholder, value, type, id, onChange, setIsPasswordVisible, isPasswordVisible = false, hideEyeIcon = false }: InputBoxType) => {
     const [isFocused, setIsFocused] = useState(false);
 
     return (
@@ -47,7 +50,7 @@ const InputBox = ({ icon, placeholder, value, type, id, onChange }: InputBoxType
             <input
                 id={id}
                 placeholder={placeholder}
-                type={type}
+                type={isPasswordVisible ? "text" : type}
                 value={value}
                 onChange={onChange}
                 onFocus={() => setIsFocused(true)}
@@ -55,6 +58,19 @@ const InputBox = ({ icon, placeholder, value, type, id, onChange }: InputBoxType
                 className="w-full outline-none ml-2 bg-none"
                 required
             />
+            {
+                type === "password" && !hideEyeIcon ?
+                    isPasswordVisible ?
+                        <FaEyeSlash
+                            className={`size-5 cursor-pointer ${isFocused ? "text-primary" : "text-border "}`}
+                            onClick={setIsPasswordVisible}
+                        />
+                        : <FaEye
+                            className={`size-5 cursor-pointer ${isFocused ? "text-primary" : "text-border "}`}
+                            onClick={setIsPasswordVisible}
+                        />
+                    : ""
+            }
         </div>
     )
 }

@@ -5,6 +5,7 @@ import { IoNotifications, IoPerson } from "react-icons/io5";
 import { RiMessage2Fill } from "react-icons/ri";
 
 interface HeaderMenuProps {
+    isDesktopView: boolean;
     onBarClick: () => void;
 }
 
@@ -14,7 +15,7 @@ const getPageTitle = (path: string) => {
     return name.charAt(0).toUpperCase() + name.slice(1);
 };
 
-const HeaderMenu = ({ onBarClick }: HeaderMenuProps) => {
+const HeaderMenu = ({ isDesktopView, onBarClick }: HeaderMenuProps) => {
     const { shopInfo } = useAuth();
     const location = useLocation();
     const { pathname } = location;
@@ -22,16 +23,16 @@ const HeaderMenu = ({ onBarClick }: HeaderMenuProps) => {
     const pageTitle = getPageTitle(pathname);
 
     return (
-        <header className="w-full h-16 bg-card border-b flex justify-between items-center px-4">
+        <header className="w-full h-14 bg-card border-b flex justify-between items-center px-4">
             <div className="flex items-center gap-4">
-                <FaBars className="text-2xl cursor-pointer" onClick={onBarClick} />
-                <p className="text-xl font-semibold flex gap-1.5">
+                {!isDesktopView && (<FaBars className="text-2xl cursor-pointer" onClick={onBarClick} />)}
+                <p className="text-lg font-semibold flex gap-1.5">
                     <span>{pageTitle}</span>
                     <span>|</span>
                     <span>{shopInfo?.shopName}</span>
                 </p>
             </div>
-            <div className="flex items-center gap-4 text-2xl">
+            <div className="flex items-center gap-4 text-xl">
                 <RiMessage2Fill />
                 <IoNotifications />
                 <IoPerson />

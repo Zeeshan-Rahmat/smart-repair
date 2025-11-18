@@ -16,4 +16,4 @@ const CategoryList = ({ title, children }: CategoryListProps) => {
     )
 }
 
-export default CategoryList
+export default CategoryList;

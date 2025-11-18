@@ -55,6 +55,7 @@ const SetPassword = () => {
     document.title = 'Set Password | Smart Repair';
 
     const [isLoading, setIsLoading] = useState(false);
+    const [isPasswordVisible, setIsPasswordVisible] = useState(false)
 
     const { shopInfo, user } = useAuth()
 
@@ -144,6 +145,8 @@ const SetPassword = () => {
                             type='password'
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
+                            isPasswordVisible={isPasswordVisible}
+                            hideEyeIcon={true}
                         />
                     </div>
 
@@ -156,7 +159,19 @@ const SetPassword = () => {
                             type='password'
                             value={confirmPassword}
                             onChange={(e) => setConfirmPassword(e.target.value)}
+                            isPasswordVisible={isPasswordVisible}
+                            hideEyeIcon={true}
                         />
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                        <input
+                            type="checkbox"
+                            id="showPassword"
+                            className="size-4"
+                            checked={isPasswordVisible}
+                            onChange={(e) => setIsPasswordVisible(e.target.checked)}
+                        /> <label htmlFor="showPassword">Show Password</label>
                     </div>
 
                     <Button type="submit" text="Set Password" />

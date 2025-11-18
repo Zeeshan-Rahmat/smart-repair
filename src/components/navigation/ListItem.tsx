@@ -57,4 +57,4 @@ const ListItem = ({ to, icon, text }: ListItemProps) => {
     )
 }
 
-export default ListItem
+export default ListItem;

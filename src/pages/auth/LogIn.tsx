@@ -42,6 +42,7 @@ const Login = () => {
     document.title = 'Login | Smart Repair';
 
     const [isLoading, setIsLoading] = useState(false);
+    const [isPasswordVisible, setIsPasswordVisible] = useState(false);
 
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -102,7 +103,10 @@ const Login = () => {
                             id='password'
                             placeholder=""
                             type='password'
-                            value={password} onChange={(e) => setPassword(e.target.value)}
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            isPasswordVisible={isPasswordVisible}
+                            setIsPasswordVisible={() => setIsPasswordVisible(!isPasswordVisible)}
                         />
                     </div>
 

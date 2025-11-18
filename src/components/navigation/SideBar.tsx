@@ -6,10 +6,11 @@ import CategoryList from "./CategoryList";
 
 interface SideBarProps {
     isSideBarOpen: boolean;
+    isDesktopView: boolean;
     onOutsideClick: () => void;
 }
 
-const SideBarOpen = ({ isSideBarOpen, onOutsideClick }: SideBarProps) => {
+const SideBarOpen = ({ isSideBarOpen, isDesktopView, onOutsideClick }: SideBarProps) => {
 
     const { logout } = useAuth()
 
@@ -23,18 +24,18 @@ const SideBarOpen = ({ isSideBarOpen, onOutsideClick }: SideBarProps) => {
 
     return (
         <nav
-            className={`w-full h-full fixed top-0 left-0 transition-all
-                ${isOutsideClicked || isSideBarOpen ? "bg-black/50" : "invisible"}`}
+            className={`${isDesktopView ? "w-auto h-screen sticky" : "w-full h-full fixed"} top-0 left-0 transition-all
+                ${!isDesktopView ? (isOutsideClicked || isSideBarOpen ? "bg-black/50" : "invisible") : ""}`}
             onClick={() => handleOutsideClick()}
         >
             <div
-                className={`flex flex-col justify-between w-60 h-screen p-3 bg-card border-r transition-all duration-300
-                ${isOutsideClicked || isSideBarOpen ? "translate-x-0" : "-translate-x-full"}`}
+                className={`flex flex-col justify-between ${isDesktopView && "translate-x-0"} w-60 h-screen p-3 pt-0 bg-card border-r transition-all duration-300
+                ${!isDesktopView ? (isOutsideClicked || isSideBarOpen ? "translate-x-0" : "-translate-x-full") : ""}`}
                 onClick={(e) => e.stopPropagation()} // prevent closing when clicking inside menu
             >
                 <div>
-                    <p className="mb-3 pb-2 text-center text-xl font-bold tracking-wider border-b-2">
-                        {shopInfo?.shopName || "Mobile Repair"}
+                    <p className="mb-3 h-14 flex justify-center items-center text-xl font-bold tracking-wider border-b-2">
+                        <span>{shopInfo?.shopName || "Mobile Repair"}</span>
                     </p>
 
                     <div className="space-y-5">
