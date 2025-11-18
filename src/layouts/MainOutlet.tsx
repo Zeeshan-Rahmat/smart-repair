@@ -7,7 +7,7 @@ import { useMediaQuery } from "react-responsive";
 const MainOutlet = () => {
     const [isSideBarOpen, setIsSideBarOpen] = useState(false);
 
-    const isMobileView = useMediaQuery({ maxWidth: 768 });
+    // const isMobileView = useMediaQuery({ maxWidth: 768 });
     const isDesktopView = useMediaQuery({ minWidth: 769 });
 
     useEffect(() => {
