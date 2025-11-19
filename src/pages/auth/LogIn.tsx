@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
-import Button from "../../components/common/Button";
+import InputButton from "../../components/common/InputButton";
 import InputBox from "../../components/common/InputBox";
 import { path } from "../../constants/path";
 import Loading from "../../components/common/Loading";
@@ -120,7 +120,7 @@ const Login = () => {
                         /> <label htmlFor="keepLogedIn">Keep me signed in</label>
                     </div>
 
-                    <Button type="submit" text="Login" />
+                    <InputButton type="submit" text="Login" />
                 </form>
                 <p className="text-center"><LinkText to={path.signup} text="Forget password" /></p>
                 <p className="text-center">

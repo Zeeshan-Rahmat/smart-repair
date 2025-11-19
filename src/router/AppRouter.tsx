@@ -10,6 +10,8 @@ import NotFound from "../pages/NotFound";
 import { path } from "../constants/path";
 import Dashboard from "../pages/admin/Dashboard";
 import MainOutlet from "../layouts/MainOutlet";
+import Profile from "../pages/admin/Profile";
+import EditProfile from "../pages/admin/EditProfile";
 
 const AppRouter = () => {
     return (
@@ -21,6 +23,22 @@ const AppRouter = () => {
                         element={
                             <ProtectedRoute>
                                 <Dashboard />
+                            </ProtectedRoute>
+                        }
+                    />
+                    <Route
+                        path={path.profile}
+                        element={
+                            <ProtectedRoute>
+                                <Profile />
+                            </ProtectedRoute>
+                        }
+                    />
+                    <Route
+                        path={path.editProfile}
+                        element={
+                            <ProtectedRoute>
+                                <EditProfile />
                             </ProtectedRoute>
                         }
                     />

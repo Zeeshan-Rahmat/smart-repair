@@ -15,4 +15,6 @@ export const path = {
     gsmSearch: "/gsm-search",
     downloadArea: "/download-area",
     hardwareArea: "/hardware-area",
+    profile: "/profile",
+    editProfile: "/edit_profile",
 }

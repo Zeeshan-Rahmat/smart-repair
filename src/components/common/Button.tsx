@@ -1,16 +1,6 @@
-interface ButtonType {
-    type: "submit" | "reset" | "button" | undefined,
-    text: string
-}
-
-const Button = ({ type, text }: ButtonType) => {
+const Button = () => {
     return (
-        <button
-            type={type}
-            className="w-full bg-primary text-white text-lg font-semibold rounded-sm p-2"
-        >
-            {text}
-        </button>
+        <div>Button</div>
     )
 }
 

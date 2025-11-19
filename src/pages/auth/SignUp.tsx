@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import InputBox from "../../components/common/InputBox";
-import Button from "../../components/common/Button";
+import Button from "../../components/common/InputButton";
 import { path } from "../../constants/path";
 import Loading from "../../components/common/Loading";
 import LinkText from "../../components/common/LinkText";

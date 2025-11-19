@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import Button from "../../components/common/Button";
+import InputButton from "../../components/common/InputButton";
 import InputBox from "../../components/common/InputBox";
 import { useAuth } from "../../context/AuthContext";
 import { path } from "../../constants/path";
@@ -174,7 +174,7 @@ const SetPassword = () => {
                         /> <label htmlFor="showPassword">Show Password</label>
                     </div>
 
-                    <Button type="submit" text="Set Password" />
+                    <InputButton type="submit" text="Set Password" />
                 </form>
                 {error && <p className="text-red-600 text-center">{error}</p>}
             </section>

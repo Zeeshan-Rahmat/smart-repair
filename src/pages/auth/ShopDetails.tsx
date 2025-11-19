@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import InputBox from "../../components/common/InputBox";
-import Button from "../../components/common/Button";
+import InputButton from "../../components/common/InputButton";
 import { path } from "../../constants/path";
 import Loading from "../../components/common/Loading";
 import LinkText from "../../components/common/LinkText";
@@ -51,7 +51,7 @@ const ShopDetails = () => {
                         />
                     </div>
 
-                    <Button type="submit" text="Create Account" />
+                    <InputButton type="submit" text="Create Account" />
                 </form>
                 <p className="text-center">
                     Already have an account? <LinkText to={path.login} text="Login" />
