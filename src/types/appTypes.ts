@@ -37,3 +37,32 @@ export interface ShopInfo {
   shopAddress: string;
   phone: string;
 }
+
+// Other Types
+export interface SideBarProps {
+  isSideBarOpen: boolean;
+  isDesktopView: boolean;
+  onOutsideClick: () => void;
+}
+
+export interface DashboardSummary {
+  totalCustomers: number;
+  openJobs: number;
+  statusCounts: Record<string, number>;
+  revenueTodayMinor: number;
+  totalCollectedMinor: number;
+  totalOutstandingMinor: number;
+}
+
+export interface RecentJob {
+  _id: string;
+  jobNumber: string;
+  customerId: { _id: string; name: string; phone: string } | null;
+  deviceCategory: string;
+  brand: string;
+  modelName: string;
+  status: string;
+  totalMinor: number;
+  balanceMinor: number;
+  createdAt: string;
+}

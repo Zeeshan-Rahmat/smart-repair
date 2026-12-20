@@ -1,14 +1,10 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { path } from "../../constants/path";
 import { useAuth } from "../../contexts/AuthContext";
 import ListItem from "./ListItem";
 import CategoryList from "./CategoryList";
-
-interface SideBarProps {
-  isSideBarOpen: boolean;
-  isDesktopView: boolean;
-  onOutsideClick: () => void;
-}
+import type { SideBarProps } from "../../types/appTypes";
 
 const SideBarOpen = ({
   isSideBarOpen,
@@ -16,11 +12,17 @@ const SideBarOpen = ({
   onOutsideClick,
 }: SideBarProps) => {
   const [isOutsideClicked, setIsOutsideClicked] = useState(false);
-  const { shopInfo } = useAuth();
+  const { shopInfo, logout } = useAuth();
+  const navigate = useNavigate();
 
   function handleOutsideClick() {
     setIsOutsideClicked(false);
     onOutsideClick();
+  }
+
+  function handleLogout() {
+    logout();
+    navigate(path.login);
   }
 
   return (
@@ -30,53 +32,39 @@ const SideBarOpen = ({
       onClick={() => handleOutsideClick()}
     >
       <div
-        className={`flex flex-col justify-between ${isDesktopView && "translate-x-0"} w-60 h-screen bg-card border-r transition-all duration-300
+        className={`flex flex-col justify-between ${isDesktopView && "translate-x-0"} w-60 h-screen bg-card border-r border-border transition-all duration-300
                 ${!isDesktopView ? (isOutsideClicked || isSideBarOpen ? "translate-x-0" : "-translate-x-full") : ""}`}
-        onClick={(e) => e.stopPropagation()} // prevent closing when clicking inside menu
+        onClick={(e) => e.stopPropagation()}
       >
         <div className="px-3">
-          <p className="mb-3 h-14 flex justify-center items-center text-xl font-bold tracking-wider border-b-2">
-            <span>{shopInfo?.shopName || "Mobile Repair"}</span>
+          <p className="mb-3 h-14 flex justify-center items-center text-xl font-bold tracking-wider border-b-2 border-border truncate">
+            <span>{shopInfo?.shopName || "Smart Repair"}</span>
           </p>
 
           <div className="space-y-5">
             <CategoryList title="Main">
               <ListItem to={path.dashboard} icon="dashboard" text="Dashboard" />
-              <ListItem to={path.invoices} icon="invoices" text="Invoices" />
+              <ListItem
+                to={path.repairJobs}
+                icon="invoices"
+                text="Repair Jobs"
+              />
               <ListItem to={path.customers} icon="customers" text="Customers" />
-              <ListItem to={path.stock} icon="stock" text="Stock" />
-              <ListItem to={path.expense} icon="expense" text="Expense" />
             </CategoryList>
-            <CategoryList title="Settings">
-              <ListItem to={path.setting} icon="setting" text="Setting" />
-              <ListItem to={path.activity} icon="activity" text="Activity" />
-            </CategoryList>
-            <CategoryList title="Support">
-              <ListItem to={path.imeiCheck} icon="imei" text="IMEI Check" />
-              <ListItem to={path.gsmSearch} icon="search" text="GSM Search" />
-              <ListItem
-                to={path.downloadArea}
-                icon="download"
-                text="Download Area"
-              />
-              <ListItem
-                to={path.hardwareArea}
-                icon="hardware"
-                text="Hardware Area"
-              />
+            <CategoryList title="Account">
+              <ListItem to={path.profile} icon="setting" text="Shop Profile" />
             </CategoryList>
           </div>
         </div>
-        {/* <div>
-                    <div className="p-3">
-                        <button
-                            className="w-full p-1 bg-primary text-white rounded-sm"
-                            onClick={logout}>Logout</button>
-                    </div>
-                    <div className="w-full h-16 flex items-center justify-center bg-card border-t-2">
-                        <p className="text-center text-gray-500">&copy; 2026 Smart Logic Lab</p>
-                    </div>
-                </div> */}
+
+        <div className="p-3 border-t border-border">
+          <button
+            onClick={handleLogout}
+            className="w-full py-2 px-3 bg-primary text-white rounded-md hover:opacity-90 cursor-pointer"
+          >
+            Logout
+          </button>
+        </div>
       </div>
     </nav>
   );
