@@ -1,19 +1,13 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useAuth, type ShopInfo, type User } from "../../contexts/AuthContext";
+import { useAuth } from "../../contexts/AuthContext";
 import { apiRequest } from "../../lib/api";
 import InputBox from "../../components/common/InputBox";
 import Button from "../../components/common/InputButton";
 import { path } from "../../constants/path";
 import Loading from "../../components/common/Loading";
 import LinkText from "../../components/common/LinkText";
-
-interface AuthResponse {
-  message: string;
-  token: string;
-  user: User;
-  shopInfo: ShopInfo | null;
-}
+import type { AuthResponse } from "../../types/appTypes";
 
 const Signup = () => {
   document.title = "Signup | Smart Repair";

@@ -7,29 +7,7 @@ import {
 } from "react";
 import type { ReactNode } from "react";
 import { apiRequest, getToken, setToken, clearToken } from "../lib/api";
-
-export interface User {
-  id: string;
-  username: string;
-  email: string;
-}
-
-export interface ShopInfo {
-  id: string;
-  shopName: string;
-  shopAddress: string;
-  phone: string;
-}
-
-interface AuthContextType {
-  user: User | null;
-  shopInfo: ShopInfo | null;
-  loading: boolean;
-  login: (token: string, user: User, shopInfo: ShopInfo | null) => void;
-  updateShopInfo: (shopInfo: ShopInfo) => void;
-  refreshAuth: () => Promise<void>;
-  logout: () => void;
-}
+import type { AuthContextType, ShopInfo, User } from "../types/appTypes";
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
