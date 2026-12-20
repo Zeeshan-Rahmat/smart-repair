@@ -23,19 +23,36 @@ export interface AuthContextType {
   logout: () => void;
 }
 
-// User Types
+// Entity Types
 export interface User {
   id: string;
   username: string;
   email: string;
 }
 
-// Shop Types
 export interface ShopInfo {
   id: string;
   shopName: string;
   shopAddress: string;
   phone: string;
+}
+
+// Customer Types
+export interface Customer {
+  _id: string;
+  name: string;
+  phone: string;
+  email: string;
+  address: string;
+  notes: string;
+  createdAt: string;
+}
+
+export interface CustomerFormModalProps {
+  isOpen: boolean;
+  customer?: Customer | null;
+  onClose: () => void;
+  onSaved: (savedCustomer: Customer) => void;
 }
 
 // Other Types

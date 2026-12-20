@@ -9,6 +9,7 @@ import Dashboard from "../pages/admin/Dashboard";
 import MainOutlet from "../layouts/MainOutlet";
 import Profile from "../pages/admin/Profile";
 import EditProfile from "../pages/admin/EditProfile";
+import Customers from "../pages/admin/Customers";
 
 const AppRouter = () => {
   return (
@@ -36,6 +37,14 @@ const AppRouter = () => {
             element={
               <ProtectedRoute>
                 <EditProfile />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path={path.customers}
+            element={
+              <ProtectedRoute>
+                <Customers />
               </ProtectedRoute>
             }
           />
