@@ -1,81 +1,80 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useAuth } from "../../contexts/AuthContext";
+import { useAuth, type ShopInfo, type User } from "../../contexts/AuthContext";
+import { apiRequest } from "../../lib/api";
 import InputBox from "../../components/common/InputBox";
 import Button from "../../components/common/InputButton";
 import { path } from "../../constants/path";
 import Loading from "../../components/common/Loading";
 import LinkText from "../../components/common/LinkText";
 
-interface CheckEmail {
-  statusCode: number;
+interface AuthResponse {
   message: string;
-}
-
-async function checkEmail(email: string): Promise<CheckEmail | Error> {
-  const BASE_URL = import.meta.env.VITE_API_BASE_URL;
-
-  if (!BASE_URL) {
-    throw new Error(
-      "VITE_API_BASE_URL is not defined in environment variables.",
-    );
-  }
-
-  try {
-    const res = await fetch(`${BASE_URL}/auth/check-email`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email: email }),
-    });
-
-    const statusCode = res.status;
-    const jsonData = await res.json();
-
-    return { statusCode, message: jsonData.message };
-  } catch (error) {
-    return error as Error;
-  }
+  token: string;
+  user: User;
+  shopInfo: ShopInfo | null;
 }
 
 const Signup = () => {
   document.title = "Signup | Smart Repair";
 
   const [isLoading, setIsLoading] = useState(false);
+  const [isPasswordVisible, setIsPasswordVisible] = useState(false);
+  const [error, setError] = useState("");
 
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [shopName, setShopName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [shopAddress, setShopAddress] = useState("");
 
-  const { signup } = useAuth();
+  const { login } = useAuth();
   const navigate = useNavigate();
 
-  const handleSubmit = (e: React.FormEvent) => {
-    setIsLoading(true);
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    checkEmail(email).then((result) => {
-      if (result instanceof Error) {
-        setIsLoading(false);
-        alert(`An error occurred:, ${result}`);
-      } else {
-        if (result.statusCode === 200 || result.statusCode === 201) {
-          setIsLoading(false);
-          alert(result.message);
-          signup(username, email);
-          navigate(path.shopDetails);
-        } else {
-          setIsLoading(false);
-          alert(result.message);
-        }
-      }
-    });
+    setError("");
+    setIsLoading(true);
+
+    try {
+      const data = await apiRequest<AuthResponse>("/api/auth/register", {
+        method: "POST",
+        body: JSON.stringify({
+          username,
+          email,
+          password,
+          shopName,
+          phone,
+          shopAddress,
+        }),
+      });
+
+      login(data.token, data.user, data.shopInfo);
+      navigate(path.dashboard);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Registration failed");
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
     <Loading isLoading={isLoading}>
-      <section className="p-5 space-y-5">
-        <h1 className="text-center text-3xl font-semibold mb-10">Signup</h1>
-        <form onSubmit={handleSubmit} className="space-y-5">
+      <section className="p-5 space-y-4">
+        <h1 className="text-center text-3xl font-semibold mb-4">
+          Create Shop Account
+        </h1>
+
+        {error && (
+          <div className="rounded-md bg-red-50 border border-red-200 px-3 py-2 text-sm text-red-700">
+            {error}
+          </div>
+        )}
+
+        <form onSubmit={handleSubmit} className="space-y-3">
           <div className="space-y-1">
-            <label htmlFor="fullName">Full Name:</label>
+            <label htmlFor="fullName">Owner Name:</label>
             <InputBox
               icon="person"
               id="fullName"
@@ -98,8 +97,62 @@ const Signup = () => {
             />
           </div>
 
-          <Button type="submit" text="NEXT" />
+          <div className="space-y-1">
+            <label htmlFor="password">Password:</label>
+            <InputBox
+              icon="password"
+              id="password"
+              placeholder="At least 6 characters"
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              isPasswordVisible={isPasswordVisible}
+              setIsPasswordVisible={() =>
+                setIsPasswordVisible(!isPasswordVisible)
+              }
+            />
+          </div>
+
+          <div className="space-y-1">
+            <label htmlFor="shopName">Shop Name:</label>
+            <input
+              id="shopName"
+              type="text"
+              required
+              placeholder="eg. TechFix Hangu"
+              value={shopName}
+              onChange={(e) => setShopName(e.target.value)}
+              className="w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:outline-none"
+            />
+          </div>
+
+          <div className="space-y-1">
+            <label htmlFor="phone">Phone (optional):</label>
+            <input
+              id="phone"
+              type="tel"
+              placeholder="eg. 03001234567"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              className="w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:outline-none"
+            />
+          </div>
+
+          <div className="space-y-1">
+            <label htmlFor="shopAddress">Shop Address (optional):</label>
+            <input
+              id="shopAddress"
+              type="text"
+              placeholder="eg. Main Bazaar"
+              value={shopAddress}
+              onChange={(e) => setShopAddress(e.target.value)}
+              className="w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:outline-none"
+            />
+          </div>
+
+          <Button type="submit" text="Create Account" />
         </form>
+
         <p className="text-center">
           Already have an account? <LinkText to={path.login} text="Login" />
         </p>
