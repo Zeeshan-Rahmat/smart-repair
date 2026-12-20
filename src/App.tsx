@@ -1,5 +1,5 @@
 import AppRouter from "./router/AppRouter";
-import { AppProvider } from "./context/AppProvider";
+import { AppProvider } from "./contexts/AppProvider";
 
 function App() {
   return (

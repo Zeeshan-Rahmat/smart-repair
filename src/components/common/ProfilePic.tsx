@@ -1,8 +1,8 @@
-import { useAuth } from "../../context/AuthContext"
+import { useAuth } from "../../contexts/AuthContext";
 
 function nameToInitials(name: string) {
   const names = name.split(" ");
-  return names.map(n => n.charAt(0).toUpperCase()).join("");
+  return names.map((n) => n.charAt(0).toUpperCase()).join("");
 }
 
 function randomColorGenerator() {
@@ -13,8 +13,20 @@ function randomColorGenerator() {
 }
 
 interface ProfilePicProps {
-  size?: '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | '10';
-  textSize?: "xs" | "sm" | "lg" | "xl" | "2xl" | "3xl" | "4xl" | "5xl" | "6xl" | "7xl" | "8xl" | "9xl";
+  size?: "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" | "10";
+  textSize?:
+    | "xs"
+    | "sm"
+    | "lg"
+    | "xl"
+    | "2xl"
+    | "3xl"
+    | "4xl"
+    | "5xl"
+    | "6xl"
+    | "7xl"
+    | "8xl"
+    | "9xl";
   onClick?: () => void;
 }
 
@@ -28,10 +40,14 @@ const sizeMap: Record<string, string> = {
   "7": "w-16 h-16",
   "8": "w-20 h-20",
   "9": "w-24 h-24",
-  "10": "w-28 h-28"
-}
+  "10": "w-28 h-28",
+};
 
-const ProfilePic = ({ size = "2", textSize = "sm", onClick }: ProfilePicProps) => {
+const ProfilePic = ({
+  size = "2",
+  textSize = "sm",
+  onClick,
+}: ProfilePicProps) => {
   const { user } = useAuth();
 
   const sizeClass = sizeMap[size];
@@ -43,9 +59,9 @@ const ProfilePic = ({ size = "2", textSize = "sm", onClick }: ProfilePicProps) =
       style={{ backgroundColor: randomColorGenerator() }}
       onClick={onClick}
     >
-      {user?.username ? nameToInitials(user.username) : 'SR'}
+      {user?.username ? nameToInitials(user.username) : "SR"}
     </div>
-  )
-}
+  );
+};
 
 export default ProfilePic;
