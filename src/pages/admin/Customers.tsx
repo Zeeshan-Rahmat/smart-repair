@@ -2,6 +2,8 @@ import { useCallback, useEffect, useState } from "react";
 import { apiRequest } from "../../lib/api";
 import CustomerFormModal from "../../components/CustomerFormModal";
 import type { Customer } from "../../types/appTypes";
+import DeleteButton from "../../components/common/DeleteButton";
+import EditButton from "../../components/common/EditButton";
 
 const Customers = () => {
   document.title = "Customers | Smart Repair";
@@ -148,18 +150,10 @@ const Customers = () => {
                       {c.notes || "—"}
                     </td>
                     <td className="py-3 text-right space-x-3 whitespace-nowrap">
-                      <button
-                        onClick={() => openEditModal(c)}
-                        className="text-blue-600 hover:underline cursor-pointer"
-                      >
-                        Edit
-                      </button>
-                      <button
+                      <EditButton onClick={() => openEditModal(c)} />
+                      <DeleteButton
                         onClick={() => handleDelete(c._id, c.name)}
-                        className="text-red-600 hover:underline cursor-pointer"
-                      >
-                        Delete
-                      </button>
+                      />
                     </td>
                   </tr>
                 ))}

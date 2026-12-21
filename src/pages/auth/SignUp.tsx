@@ -8,6 +8,7 @@ import { path } from "../../constants/path";
 import Loading from "../../components/common/Loading";
 import LinkText from "../../components/common/LinkText";
 import type { AuthResponse } from "../../types/appTypes";
+import ErrorAlert from "../../components/common/ErrorAlert";
 
 const Signup = () => {
   document.title = "Signup | Smart Repair";
@@ -60,11 +61,7 @@ const Signup = () => {
           Create Shop Account
         </h1>
 
-        {error && (
-          <div className="rounded-md bg-red-50 border border-red-200 px-3 py-2 text-sm text-red-700">
-            {error}
-          </div>
-        )}
+        {error && <ErrorAlert message={error} onDismiss={() => setError("")} />}
 
         <form onSubmit={handleSubmit} className="space-y-3">
           <div className="space-y-1">

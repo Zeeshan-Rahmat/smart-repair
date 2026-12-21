@@ -5,6 +5,8 @@ import { useAuth } from "../../contexts/AuthContext";
 import ListItem from "./ListItem";
 import CategoryList from "./CategoryList";
 import type { SideBarProps } from "../../types/appTypes";
+import ThemeToggle from "../ThemeToggle";
+import LogoutButton from "../common/LogoutButton";
 
 const SideBarOpen = ({
   isSideBarOpen,
@@ -57,13 +59,9 @@ const SideBarOpen = ({
           </div>
         </div>
 
-        <div className="p-3 border-t border-border">
-          <button
-            onClick={handleLogout}
-            className="w-full py-2 px-3 bg-primary text-white rounded-md hover:opacity-90 cursor-pointer"
-          >
-            Logout
-          </button>
+        <div className="p-3 border-t border-border space-y-2">
+          <ThemeToggle />
+          <LogoutButton fullWidth />
         </div>
       </div>
     </nav>

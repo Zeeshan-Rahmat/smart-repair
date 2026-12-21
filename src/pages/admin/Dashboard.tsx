@@ -4,6 +4,7 @@ import { apiRequest, formatPKR } from "../../lib/api";
 import { path } from "../../constants/path";
 import type { DashboardSummary, RecentJob } from "../../types/appTypes";
 import { STATUS_BADGE } from "../../constants";
+import ErrorAlert from "../../components/common/ErrorAlert";
 
 const Dashboard = () => {
   document.title = "Dashboard | Smart Repair";
@@ -56,11 +57,7 @@ const Dashboard = () => {
         </div>
       </div>
 
-      {error && (
-        <div className="rounded-md bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700">
-          {error}
-        </div>
-      )}
+      {error && <ErrorAlert message={error} onDismiss={() => setError("")} />}
 
       {loading ? (
         <div className="text-gray-500">Loading dashboard metrics...</div>

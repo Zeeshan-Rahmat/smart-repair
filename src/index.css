@@ -2,67 +2,84 @@
 @tailwind components;
 @tailwind utilities;
 
-.active {
-    @apply bg-primary text-white;
-}
-
 :root {
-    /** Theme primary colors */
-    --primary: 185, 28, 28;
-    --primary-light: 244, 63, 94;
+  /** Brand Primary: Circuit Teal (#0F766E / #14B8A6) */
+  --primary: 15 118 110;
+  --primary-light: 20 184 166;
 
-    /** Theme background colors */
-    --background: 245, 245, 245;
-    --input: 255, 255, 255;
-    --card: 255, 255, 255;
+  /** Surfaces: Clean Technical Off-White */
+  --background: 243 246 245;
+  --input: 255 255 255;
+  --card: 255 255 255;
+  --border: 215 224 222;
 
-    /** Theme border colors */
-    --border: 212, 212, 212;
+  /** Text */
+  --text-primary: 17 24 28;
+  --text-muted: 92 107 112;
 
+  /** Semantic Status Colors */
+  --danger: 220 38 38;
+  --danger-soft: 254 242 242;
+  --success: 5 150 105;
+  --warning: 217 119 6;
+  --info: 2 132 199;
 }
 
-/* .dark { */
-/** Theme primary colors */
-/* --clr-primary-a0: #d10013;
-    --clr-primary-a10: #db3b2b;
-    --clr-primary-a20: #e45943;
-    --clr-primary-a30: #ec735c;
-    --clr-primary-a40: #f38b75;
-    --clr-primary-a50: #f8a390; */
+.dark {
+  /** Brand Primary: Luminous Workbench Teal (#14B8A6 / #2DD4BF) */
+  --primary: 20 184 166;
+  --primary-light: 45 212 191;
 
-/** Theme surface colors */
-/* --clr-surface-a0: #0f1722;
-    --clr-surface-a10: #252c37;
-    --clr-surface-a20: #3d434d;
-    --clr-surface-a30: #555b64;
-    --clr-surface-a40: #6f747c;
-    --clr-surface-a50: #8a8e94; */
+  /** Surfaces: Deep Carbon Slate */
+  --background: 13 18 20;
+  --input: 23 31 35;
+  --card: 23 31 35;
+  --border: 42 55 61;
 
-/** Theme tonal surface colors */
-/* --clr-surface-tonal-a0: #251b21;
-    --clr-surface-tonal-a10: #3a3036;
-    --clr-surface-tonal-a20: #4f464c;
-    --clr-surface-tonal-a30: #665e63;
-    --clr-surface-tonal-a40: #7e777b;
-    --clr-surface-tonal-a50: #969094; */
+  /** Text */
+  --text-primary: 238 244 243;
+  --text-muted: 142 160 166;
 
-/** Success colors */
-/* --clr-success-a0: #22946e;
-    --clr-success-a10: #47d5a6;
-    --clr-success-a20: #9ae8ce; */
+  /** Semantic Status Colors */
+  --danger: 248 113 113;
+  --danger-soft: 69 22 26;
+  --success: 52 211 153;
+  --warning: 251 191 36;
+  --info: 56 189 248;
+}
 
-/** Warning colors */
-/* --clr-warning-a0: #a87a2a;
-    --clr-warning-a10: #d7ac61;
-    --clr-warning-a20: #ecd7b2; */
+body {
+  background-color: rgb(var(--background));
+  color: rgb(var(--text-primary));
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
 
-/** Danger colors */
-/* --clr-danger-a0: #9c2121;
-    --clr-danger-a10: #d94a4a;
-    --clr-danger-a20: #eb9e9e; */
+@layer components {
+  .active {
+    @apply bg-primary text-white shadow-sm;
+  }
 
-/** Info colors */
-/* --clr-info-a0: #21498a;
-    --clr-info-a10: #4077d1;
-    --clr-info-a20: #92b2e5; */
-/* } */
+  .btn-danger {
+    background-color: rgb(var(--danger));
+    color: #ffffff;
+    @apply rounded-md px-3 py-2 text-sm font-medium transition-opacity hover:opacity-90 cursor-pointer;
+  }
+
+  .btn-danger-ghost {
+    color: rgb(var(--danger));
+    @apply rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors cursor-pointer;
+  }
+
+  .btn-danger-ghost:hover {
+    background-color: rgb(var(--danger-soft));
+  }
+
+  .alert-danger {
+    background-color: rgb(var(--danger-soft));
+    color: rgb(var(--danger));
+    border: 1px solid rgba(var(--danger), 0.35);
+    @apply rounded-md px-4 py-2.5 text-sm;
+  }
+}
