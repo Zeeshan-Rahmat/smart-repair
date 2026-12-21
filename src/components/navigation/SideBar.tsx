@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { path } from "../../constants/path";
 import { useAuth } from "../../contexts/AuthContext";
 import ListItem from "./ListItem";
@@ -14,17 +13,11 @@ const SideBarOpen = ({
   onOutsideClick,
 }: SideBarProps) => {
   const [isOutsideClicked, setIsOutsideClicked] = useState(false);
-  const { shopInfo, logout } = useAuth();
-  const navigate = useNavigate();
+  const { shopInfo } = useAuth();
 
   function handleOutsideClick() {
     setIsOutsideClicked(false);
     onOutsideClick();
-  }
-
-  function handleLogout() {
-    logout();
-    navigate(path.login);
   }
 
   return (

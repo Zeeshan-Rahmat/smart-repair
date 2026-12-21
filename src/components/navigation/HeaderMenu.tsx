@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { FaBars } from "react-icons/fa6";
 import { useAuth } from "../../contexts/AuthContext";
 import ProfilePic from "../common/ProfilePic";
@@ -28,12 +28,11 @@ const getPageTitle = (pathname: string): string => {
 };
 
 const HeaderMenu = ({ isDesktopView, onBarClick }: HeaderMenuProps) => {
-  const { shopInfo, user, logout } = useAuth();
+  const { shopInfo, user } = useAuth();
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
   const location = useLocation();
-  const navigate = useNavigate();
   const pageTitle = getPageTitle(location.pathname);
 
   useEffect(() => {
@@ -60,12 +59,6 @@ const HeaderMenu = ({ isDesktopView, onBarClick }: HeaderMenuProps) => {
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [profileMenuOpen]);
-
-  const handleLogout = () => {
-    setProfileMenuOpen(false);
-    logout();
-    navigate(path.login);
-  };
 
   return (
     <header
