@@ -10,12 +10,15 @@ import MainOutlet from "../layouts/MainOutlet";
 import Profile from "../pages/admin/Profile";
 import EditProfile from "../pages/admin/EditProfile";
 import Customers from "../pages/admin/Customers";
+import RepairJobs from "../pages/admin/RepairJobs";
+import RepairJobDetail from "../pages/admin/RepairJobDetail";
 
 const AppRouter = () => {
   return (
     <Router>
       <Routes>
         <Route element={<MainOutlet />}>
+          {/* Dashboard Route */}
           <Route
             path={path.dashboard}
             element={
@@ -24,6 +27,8 @@ const AppRouter = () => {
               </ProtectedRoute>
             }
           />
+
+          {/* Profile Routes */}
           <Route
             path={path.profile}
             element={
@@ -40,11 +45,31 @@ const AppRouter = () => {
               </ProtectedRoute>
             }
           />
+
+          {/* Customer Route */}
           <Route
             path={path.customers}
             element={
               <ProtectedRoute>
                 <Customers />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Repair Jobs Routes */}
+          <Route
+            path={path.repairJobs}
+            element={
+              <ProtectedRoute>
+                <RepairJobs />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path={path.repairJobDetail}
+            element={
+              <ProtectedRoute>
+                <RepairJobDetail />
               </ProtectedRoute>
             }
           />

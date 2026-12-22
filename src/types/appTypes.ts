@@ -71,6 +71,24 @@ export interface DashboardSummary {
   totalOutstandingMinor: number;
 }
 
+export interface StatusEntry {
+  _id: string;
+  fromStatus: string | null;
+  toStatus: string;
+  note?: string;
+  createdAt: string;
+}
+
+export interface PaymentEntry {
+  _id: string;
+  amountMinor: number;
+  method: string;
+  reference?: string;
+  note?: string;
+  receivedAt: string;
+}
+
+// Job Types
 export interface RecentJob {
   _id: string;
   jobNumber: string;
@@ -82,4 +100,49 @@ export interface RecentJob {
   totalMinor: number;
   balanceMinor: number;
   createdAt: string;
+}
+
+export interface RepairJob {
+  _id: string;
+  jobNumber: string;
+  customerId: { _id: string; name: string; phone: string } | null;
+  deviceCategory: string;
+  brand: string;
+  modelName: string;
+  reportedProblem: string;
+  status: string;
+  totalMinor: number;
+  paidMinor: number;
+  balanceMinor: number;
+  createdAt: string;
+}
+
+export interface JobDetail {
+  _id: string;
+  jobNumber: string;
+  customerId: {
+    _id: string;
+    name: string;
+    phone: string;
+    email?: string;
+    address?: string;
+  } | null;
+  deviceCategory: string;
+  brand: string;
+  modelName: string;
+  serialNumber?: string;
+  imei?: string;
+  reportedProblem: string;
+  diagnosis?: string;
+  workPerformed?: string;
+  notes?: string;
+  status: string;
+  estimatedCostMinor: number;
+  finalCostMinor: number;
+  discountMinor: number;
+  totalMinor: number;
+  paidMinor: number;
+  balanceMinor: number;
+  receivedAt: string;
+  completedAt?: string;
 }
