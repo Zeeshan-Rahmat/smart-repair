@@ -53,6 +53,22 @@ src/
     └── admin/                      # Dashboard, Customers, RepairJobs, RepairJobDetail, Profile, EditProfile
 ```
 
+## Live Demo
+
+- **Frontend:** https://smart-repair-ten.vercel.app
+- **Backend API:** https://smart-repair-backend.vercel.app
+
+### Demo Account (Sample Data Included)
+
+Use these credentials to explore the live app without registering:
+
+| Field        | Value                  |
+| :----------- | :--------------------- |
+| **Email**    | `demo@smartrepair.app` |
+| **Password** | `Demo@12345`           |
+
+> This is a disposable demo account with sample customers, repair jobs, status history, and payments. You can also register your own independent shop account to test multi-owner data isolation.
+
 ## Getting Started
 
 ### Prerequisites
