@@ -13,6 +13,7 @@ import type {
   StatusEntry,
 } from "../../types/appTypes";
 import { STATUS_BADGE } from "../../constants";
+import BackButton from "../../components/common/BackButton";
 
 const RepairJobDetail = () => {
   const { id } = useParams<{ id: string }>();
@@ -81,12 +82,7 @@ const RepairJobDetail = () => {
     <main className="bg-background w-full min-h-screen p-5 space-y-5 mt-14 print:mt-0 print:bg-white print:text-black print:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
         <div className="flex items-center gap-3">
-          <Link
-            to={path.repairJobs}
-            className="text-sm text-text-muted hover:text-primary"
-          >
-            ← Back
-          </Link>
+          <BackButton to={path.repairJobs} />
           <h1 className="text-2xl font-semibold">{job.jobNumber}</h1>
           <span
             className={`px-2.5 py-0.5 rounded-full text-xs font-medium ${

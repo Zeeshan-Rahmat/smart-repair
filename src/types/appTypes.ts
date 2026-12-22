@@ -146,3 +146,18 @@ export interface JobDetail {
   receivedAt: string;
   completedAt?: string;
 }
+
+export interface RepairJobListItem {
+  _id: string;
+  jobNumber: string;
+  customerId: { _id: string; name: string; phone: string } | null;
+  deviceCategory: string;
+  brand: string;
+  modelName: string;
+  reportedProblem: string;
+  status: string;
+  totalMinor: number;
+  paidMinor: number;
+  balanceMinor: number;
+  createdAt: string;
+}
