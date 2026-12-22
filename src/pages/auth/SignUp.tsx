@@ -113,7 +113,7 @@ const Signup = () => {
               placeholder="eg. TechFix Hangu"
               value={shopName}
               onChange={(e) => setShopName(e.target.value)}
-              className="w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:outline-none"
+              className="w-full rounded-md border border-border bg-input text-text-primary placeholder:text-text-muted px-3 py-2 focus:border-primary focus:outline-none"
             />
           </div>
 
@@ -125,7 +125,7 @@ const Signup = () => {
               placeholder="eg. 03001234567"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              className="w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:outline-none"
+              className="w-full rounded-md border border-border bg-input text-text-primary placeholder:text-text-muted px-3 py-2 focus:border-primary focus:outline-none"
             />
           </div>
 
@@ -137,7 +137,7 @@ const Signup = () => {
               placeholder="eg. Main Bazaar"
               value={shopAddress}
               onChange={(e) => setShopAddress(e.target.value)}
-              className="w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:outline-none"
+              className="w-full rounded-md border border-border bg-input text-text-primary placeholder:text-text-muted px-3 py-2 focus:border-primary focus:outline-none"
             />
           </div>
 
